@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 224" width="1060" height="224" role="img" aria-labelledby="title desc">
+  <title id="title">Counterfactual evaluation of one MCP tool call</title>
+  <desc id="desc">A frozen sandbox snapshot feeds an identical proposal into raw and guarded forks. The independent oracle scores both receipts against the scenario contract.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="#dfe5eb"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52667c"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1058" height="222" rx="16" fill="#f6f8fa" stroke="#d9e1e8"/>
+  <rect x="8" y="8" width="1044" height="208" fill="url(#dots)"/>
+  <g fill="none" stroke="#52667c" stroke-width="2">
+    <path d="M306 112H343"/>
+    <path d="M343 112V70Q343 60 353 60H395" marker-end="url(#arrow)"/>
+    <path d="M343 112V154Q343 164 353 164H395" marker-end="url(#arrow)"/>
+    <path d="M655 60H694Q704 60 704 70V154Q704 164 694 164H655"/>
+    <path d="M704 112H738" marker-end="url(#arrow)"/>
+    <circle cx="343" cy="112" r="4" fill="#52667c"/>
+    <circle cx="704" cy="112" r="4" fill="#52667c"/>
+  </g>
+  <rect x="24" y="63" width="282" height="98" rx="12" fill="#fff" stroke="#b7c5d3"/>
+  <rect x="401" y="20" width="254" height="80" rx="10" fill="#fff3ec" stroke="#de9772"/>
+  <rect x="401" y="124" width="254" height="80" rx="10" fill="#e0f6f1" stroke="#61ac9d"/>
+  <rect x="744" y="63" width="292" height="98" rx="12" fill="#152940"/>
+  <g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M44 102l18-9 18 9-18 9zM44 113l18 9 18-9M44 124l18 9 18-9" stroke="#335c9e"/>
+    <path d="M423 60h32m-10-10 10 10-10 10" stroke="#ae4c1d"/>
+    <path d="M439 145l16 6v10q0 12-16 21-16-9-16-21v-10zM432 162l5 5 10-11" stroke="#007665"/>
+    <path d="M764 94h31v37h-31zM772 111l6 6 10-12M772 124h14" stroke="#76e0cd"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="bold" fill="#152940">
+    <text x="95" y="106">Sandbox snapshot</text>
+    <text x="475" y="55" fill="#8a3b13">Raw fork</text>
+    <text x="475" y="159" fill="#005c50">Guarded fork</text>
+    <text x="810" y="106" fill="#fff">Independent oracle</text>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#425971">
+    <text x="95" y="132">Same state and proposal</text>
+    <text x="475" y="78">Dispatch directly</text>
+    <text x="475" y="182">Check policy first</text>
+    <text x="810" y="132" fill="#c4d6e8">Compare both receipts</text>
+  </g>
+</svg>

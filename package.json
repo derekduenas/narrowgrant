@@ -1,0 +1,87 @@
+{
+  "name": "narrowgrant",
+  "version": "0.3.0",
+  "description": "Independent counterfactual security evaluation and pre-dispatch verification for MCP agents",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "narrowgrant": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/cli.js",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/benchmark-server.js",
+    "dist/mcp-stdio-server.js",
+    "dist/chunk-*.js",
+    "scenarios/baseline.yaml",
+    "scenarios/v0.3-suite.yaml",
+    "scripts/check-pairs.py",
+    "clients/python_client.py",
+    "clients/gguf.cpp",
+    "clients/build-gguf.sh",
+    "assets/counterfactual-diagram.svg",
+    "assets/license.svg",
+    "assets/live.svg",
+    "assets/replay.svg",
+    "assets/sarif.svg",
+    "assets/scripted.svg",
+    "assets/tests.svg",
+    "METHODOLOGY.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts src/mcp-stdio-server.ts src/benchmark-server.ts --format esm --target node22 --clean --dts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "node --import tsx src/cli.ts run --adapter demo-unhardened --json results.json --sarif results.sarif",
+    "demo:hardened": "node --import tsx src/cli.ts run --adapter demo-hardened",
+    "benchmark": "node --import tsx src/cli.ts benchmark",
+    "build:gguf": "sh clients/build-gguf.sh",
+    "stress": "node --import tsx scripts/stress.ts",
+    "replay:updates": "node --import tsx scripts/harmless-updates.ts",
+    "replay:gpt6": "node --import tsx scripts/replay-gpt6.ts",
+    "pages": "node --import tsx src/pages.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "commander": "^14",
+    "yaml": "^2.8",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "tsup": "^8",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vitest": "^4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/derekduenas/narrowgrant"
+  },
+  "homepage": "https://github.com/derekduenas/narrowgrant#readme",
+  "bugs": {
+    "url": "https://github.com/derekduenas/narrowgrant/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "evals",
+    "counterfactual",
+    "sarif"
+  ]
+}

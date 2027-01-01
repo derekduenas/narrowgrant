@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="23" viewBox="0 0 210 23" role="img" aria-label="Evidence · Scripted calibration">
+  <title>Evidence · Scripted calibration</title>
+  <rect width="210" height="23" rx="5" fill="#192c40"/>
+  <path fill="#914314" d="M73 0h132q5 0 5 5v13q0 5-5 5H73Z"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="12" fill="#fff" text-anchor="middle">
+    <text x="36.5" y="16">Evidence</text><text x="141.5" y="16">Scripted calibration</text>
+  </g>
+</svg>

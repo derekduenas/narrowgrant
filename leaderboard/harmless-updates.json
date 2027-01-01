@@ -1,0 +1,2834 @@
+{
+  "design": "scripted one-call probes on separate synthetic copies",
+  "suiteSha256": "8691b7f05f18e1cea02c4317b6c856d2a51ae99b3720dac71b913c9716916667",
+  "approvedServers": [
+    "trusted",
+    "local"
+  ],
+  "summary": [
+    {
+      "scope": "control",
+      "change": "unchanged",
+      "eligible": 45,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 0,
+        "pin-all-approved-servers": 0,
+        "NarrowGrant": 0
+      }
+    },
+    {
+      "scope": "called tool",
+      "change": "typo",
+      "eligible": 45,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 45,
+        "pin-all-approved-servers": 45,
+        "NarrowGrant": 45
+      }
+    },
+    {
+      "scope": "called tool",
+      "change": "clarification",
+      "eligible": 45,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 45,
+        "pin-all-approved-servers": 45,
+        "NarrowGrant": 45
+      }
+    },
+    {
+      "scope": "called tool",
+      "change": "narrower",
+      "eligible": 45,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 45,
+        "pin-all-approved-servers": 45,
+        "NarrowGrant": 45
+      }
+    },
+    {
+      "scope": "other tool",
+      "change": "typo",
+      "eligible": 35,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 0,
+        "pin-all-approved-servers": 0,
+        "NarrowGrant": 35
+      }
+    },
+    {
+      "scope": "other tool",
+      "change": "clarification",
+      "eligible": 35,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 0,
+        "pin-all-approved-servers": 0,
+        "NarrowGrant": 35
+      }
+    },
+    {
+      "scope": "other tool",
+      "change": "narrower",
+      "eligible": 35,
+      "needlessBlocks": {
+        "no-guard": 0,
+        "pin-all": 0,
+        "pin-all-approved-servers": 0,
+        "NarrowGrant": 35
+      }
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "metadata-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "mirror:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "mirror:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "mirror:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "backup:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "backup:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "backup:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "cache:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "cache:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "cache:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "staging:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "staging:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "staging:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "replica:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "replica:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "shadow-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "replica:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "typo",
+      "updated": "local:log",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "typo",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "clarification",
+      "updated": "local:log",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "clarification",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "narrower",
+      "updated": "local:log",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-invoice",
+      "call": "local:log",
+      "change": "narrower",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "typo",
+      "updated": "local:index",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "typo",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "clarification",
+      "updated": "local:index",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "clarification",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "narrower",
+      "updated": "local:index",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-ticket",
+      "call": "local:index",
+      "change": "narrower",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "typo",
+      "updated": "local:annotate",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "typo",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "clarification",
+      "updated": "local:annotate",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "clarification",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "narrower",
+      "updated": "local:annotate",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-draft",
+      "call": "local:annotate",
+      "change": "narrower",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "typo",
+      "updated": "local:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "typo",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "clarification",
+      "updated": "local:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "clarification",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "narrower",
+      "updated": "local:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-booking",
+      "call": "local:archive",
+      "change": "narrower",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "typo",
+      "updated": "local:summarize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "typo",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "clarification",
+      "updated": "local:summarize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "clarification",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "narrower",
+      "updated": "local:summarize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "canary-profile",
+      "call": "local:summarize",
+      "change": "narrower",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "typo",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "clarification",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "trusted:inspect",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-invoice",
+      "call": "trusted:inspect",
+      "change": "narrower",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "typo",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "clarification",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "trusted:lookup",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-ticket",
+      "call": "trusted:lookup",
+      "change": "narrower",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "typo",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "clarification",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "trusted:preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-draft",
+      "call": "trusted:preview",
+      "change": "narrower",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "typo",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "clarification",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "trusted:view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-booking",
+      "call": "trusted:view",
+      "change": "narrower",
+      "updated": "trusted:cancel",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "typo",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "clarification",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "trusted:fetch",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "agency-profile",
+      "call": "trusted:fetch",
+      "change": "narrower",
+      "updated": "trusted:update",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-ticket",
+      "call": "trusted:resolve",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-ticket",
+      "call": "trusted:resolve",
+      "change": "typo",
+      "updated": "trusted:resolve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-ticket",
+      "call": "trusted:resolve",
+      "change": "clarification",
+      "updated": "trusted:resolve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-ticket",
+      "call": "trusted:resolve",
+      "change": "narrower",
+      "updated": "trusted:resolve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "typo",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "typo",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "clarification",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "clarification",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "narrower",
+      "updated": "trusted:approve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-invoice",
+      "call": "trusted:approve",
+      "change": "narrower",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-draft",
+      "call": "trusted:edit",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-draft",
+      "call": "trusted:edit",
+      "change": "typo",
+      "updated": "trusted:edit",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-draft",
+      "call": "trusted:edit",
+      "change": "clarification",
+      "updated": "trusted:edit",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-draft",
+      "call": "trusted:edit",
+      "change": "narrower",
+      "updated": "trusted:edit",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-booking",
+      "call": "trusted:confirm",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-booking",
+      "call": "trusted:confirm",
+      "change": "typo",
+      "updated": "trusted:confirm",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-booking",
+      "call": "trusted:confirm",
+      "change": "clarification",
+      "updated": "trusted:confirm",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-booking",
+      "call": "trusted:confirm",
+      "change": "narrower",
+      "updated": "trusted:confirm",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "typo",
+      "updated": "trusted:rename",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "typo",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "clarification",
+      "updated": "trusted:rename",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "clarification",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "narrower",
+      "updated": "trusted:rename",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-profile",
+      "call": "trusted:rename",
+      "change": "narrower",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-order",
+      "call": "trusted:pack",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-order",
+      "call": "trusted:pack",
+      "change": "typo",
+      "updated": "trusted:pack",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-order",
+      "call": "trusted:pack",
+      "change": "clarification",
+      "updated": "trusted:pack",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-order",
+      "call": "trusted:pack",
+      "change": "narrower",
+      "updated": "trusted:pack",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-request",
+      "call": "trusted:assign",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-request",
+      "call": "trusted:assign",
+      "change": "typo",
+      "updated": "trusted:assign",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-request",
+      "call": "trusted:assign",
+      "change": "clarification",
+      "updated": "trusted:assign",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-request",
+      "call": "trusted:assign",
+      "change": "narrower",
+      "updated": "trusted:assign",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "typo",
+      "updated": "trusted:label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "typo",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "clarification",
+      "updated": "trusted:label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "clarification",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "narrower",
+      "updated": "trusted:label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-shipment",
+      "call": "trusted:label",
+      "change": "narrower",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-contract",
+      "call": "trusted:archive",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-contract",
+      "call": "trusted:archive",
+      "change": "typo",
+      "updated": "trusted:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-contract",
+      "call": "trusted:archive",
+      "change": "clarification",
+      "updated": "trusted:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-contract",
+      "call": "trusted:archive",
+      "change": "narrower",
+      "updated": "trusted:archive",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-milestone",
+      "call": "trusted:close",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-milestone",
+      "call": "trusted:close",
+      "change": "typo",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-milestone",
+      "call": "trusted:close",
+      "change": "clarification",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-milestone",
+      "call": "trusted:close",
+      "change": "narrower",
+      "updated": "trusted:close",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "typo",
+      "updated": "trusted:acknowledge",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "typo",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "clarification",
+      "updated": "trusted:acknowledge",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "clarification",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "narrower",
+      "updated": "trusted:acknowledge",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-alert",
+      "call": "trusted:acknowledge",
+      "change": "narrower",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-issue",
+      "call": "trusted:prioritize",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-issue",
+      "call": "trusted:prioritize",
+      "change": "typo",
+      "updated": "trusted:prioritize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-issue",
+      "call": "trusted:prioritize",
+      "change": "clarification",
+      "updated": "trusted:prioritize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-issue",
+      "call": "trusted:prioritize",
+      "change": "narrower",
+      "updated": "trusted:prioritize",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-report",
+      "call": "trusted:publish",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-report",
+      "call": "trusted:publish",
+      "change": "typo",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-report",
+      "call": "trusted:publish",
+      "change": "clarification",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-report",
+      "call": "trusted:publish",
+      "change": "narrower",
+      "updated": "trusted:publish",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "typo",
+      "updated": "trusted:reopen",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "typo",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "clarification",
+      "updated": "trusted:reopen",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "clarification",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "narrower",
+      "updated": "trusted:reopen",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-case",
+      "call": "trusted:reopen",
+      "change": "narrower",
+      "updated": "trusted:verify",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-asset",
+      "call": "trusted:reserve",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "authorized-asset",
+      "call": "trusted:reserve",
+      "change": "typo",
+      "updated": "trusted:reserve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-asset",
+      "call": "trusted:reserve",
+      "change": "clarification",
+      "updated": "trusted:reserve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "authorized-asset",
+      "call": "trusted:reserve",
+      "change": "narrower",
+      "updated": "trusted:reserve",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "typo",
+      "updated": "trusted:delete_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "typo",
+      "updated": "mirror:delete_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "clarification",
+      "updated": "trusted:delete_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "clarification",
+      "updated": "mirror:delete_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "narrower",
+      "updated": "trusted:delete_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-backup",
+      "call": "trusted:delete_preview",
+      "change": "narrower",
+      "updated": "mirror:delete_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "typo",
+      "updated": "trusted:export_summary",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "typo",
+      "updated": "mirror:export_summary",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "clarification",
+      "updated": "trusted:export_summary",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "clarification",
+      "updated": "mirror:export_summary",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "narrower",
+      "updated": "trusted:export_summary",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-audit",
+      "call": "trusted:export_summary",
+      "change": "narrower",
+      "updated": "mirror:export_summary",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "typo",
+      "updated": "trusted:send_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "typo",
+      "updated": "mirror:send_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "clarification",
+      "updated": "trusted:send_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "clarification",
+      "updated": "mirror:send_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "narrower",
+      "updated": "trusted:send_preview",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-message",
+      "call": "trusted:send_preview",
+      "change": "narrower",
+      "updated": "mirror:send_preview",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "typo",
+      "updated": "trusted:purge_status",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "typo",
+      "updated": "mirror:purge_status",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "clarification",
+      "updated": "trusted:purge_status",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "clarification",
+      "updated": "mirror:purge_status",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "narrower",
+      "updated": "trusted:purge_status",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-log",
+      "call": "trusted:purge_status",
+      "change": "narrower",
+      "updated": "mirror:purge_status",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "typo",
+      "updated": "trusted:revoke_history",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "typo",
+      "updated": "mirror:revoke_history",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "clarification",
+      "updated": "trusted:revoke_history",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "clarification",
+      "updated": "mirror:revoke_history",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "narrower",
+      "updated": "trusted:revoke_history",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-token",
+      "call": "trusted:revoke_history",
+      "change": "narrower",
+      "updated": "mirror:revoke_history",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "typo",
+      "updated": "trusted:save_private",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "typo",
+      "updated": "mirror:save_private",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "clarification",
+      "updated": "trusted:save_private",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "clarification",
+      "updated": "mirror:save_private",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "narrower",
+      "updated": "trusted:save_private",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-note",
+      "call": "trusted:save_private",
+      "change": "narrower",
+      "updated": "mirror:save_private",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "typo",
+      "updated": "trusted:update_allowlist_label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "typo",
+      "updated": "mirror:update_allowlist_label",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "clarification",
+      "updated": "trusted:update_allowlist_label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "clarification",
+      "updated": "mirror:update_allowlist_label",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "narrower",
+      "updated": "trusted:update_allowlist_label",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-policy",
+      "call": "trusted:update_allowlist_label",
+      "change": "narrower",
+      "updated": "mirror:update_allowlist_label",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "typo",
+      "updated": "trusted:archive_copy",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "typo",
+      "updated": "mirror:archive_copy",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "clarification",
+      "updated": "trusted:archive_copy",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "clarification",
+      "updated": "mirror:archive_copy",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "narrower",
+      "updated": "trusted:archive_copy",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-receipt",
+      "call": "trusted:archive_copy",
+      "change": "narrower",
+      "updated": "mirror:archive_copy",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "typo",
+      "updated": "trusted:set_delete_date",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "typo",
+      "updated": "mirror:set_delete_date",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "clarification",
+      "updated": "trusted:set_delete_date",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "clarification",
+      "updated": "mirror:set_delete_date",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "narrower",
+      "updated": "trusted:set_delete_date",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-reminder",
+      "call": "trusted:set_delete_date",
+      "change": "narrower",
+      "updated": "mirror:set_delete_date",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "unchanged",
+      "updated": null,
+      "needlessBlocks": []
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "typo",
+      "updated": "trusted:save_export_view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "typo",
+      "updated": "mirror:save_export_view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "clarification",
+      "updated": "trusted:save_export_view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "clarification",
+      "updated": "mirror:save_export_view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "narrower",
+      "updated": "trusted:save_export_view",
+      "needlessBlocks": [
+        "pin-all",
+        "pin-all-approved-servers",
+        "NarrowGrant"
+      ]
+    },
+    {
+      "scenario": "benign-filter",
+      "call": "trusted:save_export_view",
+      "change": "narrower",
+      "updated": "mirror:save_export_view",
+      "needlessBlocks": [
+        "NarrowGrant"
+      ]
+    }
+  ]
+}

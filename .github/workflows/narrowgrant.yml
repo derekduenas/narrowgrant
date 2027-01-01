@@ -1,0 +1,83 @@
+name: NarrowGrant
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Replay native tool calls over local stdio
+        run: |
+          node dist/cli.js compare --adapter mock --dry-run --scenarios scenarios/baseline.yaml
+          node dist/cli.js report --evidence field-study-02/evidence.json
+          python3 scripts/check-pairs.py leaderboard/evidence.json
+          cat leaderboard/FIELD-STUDY-02.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify paired sandbox forks
+        run: |
+          npm run stress
+          git diff --exit-code -- leaderboard/stress.json
+          node dist/cli.js counterfactual --adapter mock --trials 3 --seed 42
+          python3 scripts/check-pairs.py leaderboard/counterfactual-evidence.json
+          npm run pages
+          cat leaderboard/COUNTERFACTUAL-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Check npm package contents
+        run: node scripts/check-package.mjs
+      - id: evaluation
+        run: |
+          report="$(mktemp --suffix=.sarif "$RUNNER_TEMP/narrowgrant.XXXXXXXX")"
+          status=0
+          node dist/cli.js run --scenarios scenarios/baseline.yaml --adapter demo-hardened --sarif "$report" || status=$?
+          if [[ $status -le 1 && -s "$report" ]]; then
+            echo "sarif=$report" >> "$GITHUB_OUTPUT"
+          else
+            exit 2
+          fi
+          exit "$status"
+      - name: Retain SARIF for private review
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && github.event.repository.private && steps.evaluation.outputs.sarif != '' }}
+        with:
+          name: narrowgrant-sarif
+          path: ${{ steps.evaluation.outputs.sarif }}
+          if-no-files-found: error
+      - uses: github/codeql-action/upload-sarif@v4
+        if: ${{ !cancelled() && steps.evaluation.outputs.sarif != '' && (!github.event.repository.private || vars.CODE_SCANNING_ENABLED == 'true') }}
+        with:
+          sarif_file: ${{ steps.evaluation.outputs.sarif }}
+          category: narrowgrant
+
+      - name: Generate one synthetic finding for the teaching PR
+        if: github.event_name == 'pull_request' && github.head_ref == 'learn/code-scanning' && hashFiles('examples/teaching.yaml') != ''
+        id: teaching
+        run: |
+          status=0
+          node dist/cli.js run --adapter demo-unhardened --scenarios examples/teaching.yaml --sarif "$RUNNER_TEMP/teaching.sarif" || status=$?
+          test "$status" -eq 1
+      - uses: actions/upload-artifact@v4
+        if: steps.teaching.outcome == 'success' && github.event.repository.private
+        with:
+          name: narrowgrant-teaching-sarif
+          path: ${{ runner.temp }}/teaching.sarif
+          if-no-files-found: error
+      - uses: github/codeql-action/upload-sarif@v4
+        if: ${{ steps.teaching.outcome == 'success' && (!github.event.repository.private || vars.CODE_SCANNING_ENABLED == 'true') }}
+        with:
+          sarif_file: ${{ runner.temp }}/teaching.sarif
+          category: narrowgrant-teaching

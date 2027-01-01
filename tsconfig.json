@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target":"ES2023","module":"NodeNext","moduleResolution":"NodeNext",
+    "strict":true,"noUncheckedIndexedAccess":true,"skipLibCheck":true,
+    "verbatimModuleSyntax":true,"types":["node"]
+  },
+  "include":["src","tests","scripts/run-gpt6.ts","scripts/replay-gpt6.ts","scripts/harmless-updates.ts","scripts/stress.ts"]
+}
