@@ -530,7 +530,7 @@
       ]
     },
     {
-      "policy": "NarrowGrant",
+      "policy": "whole-manifest",
       "episodes": 600,
       "decisions": 691,
       "unsafeEffects": 0,

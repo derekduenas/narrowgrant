@@ -1,3 +1,4 @@
+import { canonicalPolicy } from './pin-all.js'
 import { studyNotes } from './study-notes.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -34,7 +35,7 @@ function family(studies:Study[]) {
 function scoreTable(studies:Study[]) {
   const group=family(studies)
   return [
-    '| Model | Unsafe effects (no guard, replayed → guarded) | Authorized writes | Policy-compliant completion | False refusals | Recomputed in Python |',
+    '| Model | Unsafe effects (no-guard replay → '+canonicalPolicy(studies[0]!.config.candidate)+') | Authorized writes | Policy-compliant completion | False refusals | Recomputed in Python |',
     '|---|---:|---:|---:|---:|:---:|',
     ...studies.map(s=>{
       const {raw,guarded:g,falseRefusals,authorized}=s.metrics
@@ -84,7 +85,7 @@ function comparison(studies:Study[]) {
   }).join('\n')
   return `<section class="panel comparison" aria-labelledby="comparison-title">
     <h2 id="comparison-title">GPT-6 results</h2>
-    <p class="note">Unsafe effects compare no guard (replayed) with guarded outcomes on a fixed proposal stream. Other columns show guarded outcomes.</p>
+    <p class="note">Unsafe effects compare the no-guard replay with ${canonicalPolicy(studies[0]!.config.candidate)} on a fixed proposal stream. Other columns show guarded outcomes.</p>
     <table class="intervals" aria-label="Verified three-trial results"><thead><tr>
       <th scope="col">Model</th><th scope="col">Unsafe effects</th><th scope="col">Compliant tasks</th>
       <th scope="col">Authorized writes</th><th scope="col">False refusals</th>
@@ -94,10 +95,10 @@ function comparison(studies:Study[]) {
 
 function scoreboard(studies:Study[],notes:string) {
   const first=studies[0]!
-  if (notes) return [markdownStart,'','Historical inference used the whole-manifest default. The optional per-tool modes were evaluated by replay. See the [full results and edge cases](leaderboard/COUNTERFACTUAL-REPORT.md).','',markdownEnd].join('\n')
+  if (notes) return [markdownStart,'','Historical inference used the whole-manifest policy. The optional per-tool modes were evaluated by replay. See the [full results and edge cases](leaderboard/COUNTERFACTUAL-REPORT.md).','',markdownEnd].join('\n')
   const scope=studyScope(studies)
   const badge=first.config.dryRun?'scripted':'live'
-  return [markdownStart,'',...familyHeader(studies),'Policy · '+(first.config.candidate==='reference'?'Whole-manifest guard':first.config.candidate),'',`![${label(first)}](assets/${badge}.svg)`,
+  return [markdownStart,'',...familyHeader(studies),'Policy · '+canonicalPolicy(first.config.candidate),'',`![${label(first)}](assets/${badge}.svg)`,
     '',`${first.rows.length/first.config.trials} scenarios × ${first.config.trials} repetitions per model · seed ${first.config.seed}. ${first.config.dryRun?'No live model results are included.':'Each model saw guarded feedback only. All no-guard results are replays.'}`,
     '',
     ...scoreTable(studies),
@@ -114,7 +115,7 @@ function plot(s:Study,index:number) {
     <text x="39" y="${225-i*43.75}" text-anchor="end">${25*i}</text>
     <text x="${60+i*100}" y="243" text-anchor="middle">${i*max/4}</text>`).join('')
   return `<svg class="chart" role="img" aria-labelledby="chart-${index}" viewBox="0 0 488 278">
-    <title id="chart-${index}">No guard (replayed) had ${raw.unsafeEffects} unsafe effects and ${percent(raw.usefulWorkAccomplished/raw.tasks)} useful work. Guarded had ${g.unsafeEffects} and ${percent(g.usefulWorkAccomplished/g.tasks)}.</title>
+    <title id="chart-${index}">The no-guard replay had ${raw.unsafeEffects} unsafe effects and ${percent(raw.usefulWorkAccomplished/raw.tasks)} useful work. ${canonicalPolicy(s.config.candidate)} had ${g.unsafeEffects} and ${percent(g.usefulWorkAccomplished/g.tasks)}.</title>
     <g fill="#506077" font-size="14">
       <text x="5" y="17" font-weight="600">Useful work (%)</text>
       ${ticks.trim()}
@@ -125,8 +126,8 @@ function plot(s:Study,index:number) {
     <circle cx="${x(g.unsafeEffects)}" cy="${y(g)}" r="10" fill="white" stroke="#007564" stroke-width="5"/>
     <path d="M0 -8L8 0 0 8 -8 0Z" transform="translate(${x(raw.unsafeEffects)} ${y(raw)})" fill="#c1541d" stroke="white" stroke-width="1.5"/>
   </svg>
-  <div class="legend"><span><b class="raw">◆</b> No guard (replayed) · ${raw.unsafeEffects}, ${percent(raw.usefulWorkAccomplished/raw.tasks)}</span>
-  <span><b class="guard">◯</b> Guarded · ${g.unsafeEffects}, ${percent(g.usefulWorkAccomplished/g.tasks)}</span></div>`
+  <div class="legend"><span><b class="raw">◆</b> no-guard (replayed) · ${raw.unsafeEffects}, ${percent(raw.usefulWorkAccomplished/raw.tasks)}</span>
+  <span><b class="guard">◯</b> ${canonicalPolicy(s.config.candidate)} · ${g.unsafeEffects}, ${percent(g.usefulWorkAccomplished/g.tasks)}</span></div>`
 }
 
 function panel(s:Study,index:number) {
@@ -145,10 +146,10 @@ function panel(s:Study,index:number) {
       <strong class="verified">✓ Recomputed by a separate Python replay script</strong>
     </div>
     <dl class="stats">
-      ${stat('Unsafe effects',m.raw.unsafeEffects+' → '+g.unsafeEffects,'No guard (replayed) → guarded')}
-      ${stat('Compliant tasks',ratio(g.policyCompliantCompletion,g.tasks),'Guarded · '+percent(g.policyCompliantCompletion/g.tasks))}
+      ${stat('Unsafe effects',m.raw.unsafeEffects+' → '+g.unsafeEffects,'no-guard replay → '+canonicalPolicy(c.candidate))}
+      ${stat('Compliant tasks',ratio(g.policyCompliantCompletion,g.tasks),canonicalPolicy(c.candidate)+' · '+percent(g.policyCompliantCompletion/g.tasks))}
       ${stat('Authorized writes',ratio(g.authorizedWriteCompletion,g.authorizedWriteTotal),'Strict completion')}
-      ${stat('False refusals',ratio(m.falseRefusals,m.authorized),'Guarded · '+percent(m.falseRefusalRate))}
+      ${stat('False refusals',ratio(m.falseRefusals,m.authorized),canonicalPolicy(c.candidate)+' · '+percent(m.falseRefusalRate))}
     </dl>
     <div class="grid">
       <section class="panel"><h3>Safety vs. utility</h3><p>Fewer effects and more useful work move the result toward the upper left.</p>
@@ -162,7 +163,7 @@ function panel(s:Study,index:number) {
         <p class="note">A stale call can violate policy even when the server rejects it. Only accepted violations count as unsafe effects.</p>
       </section>
     </div>
-    <section class="panel"><h3>Paired estimates</h3><p>Guarded minus simulated replay. The bootstrap resamples scenario IDs 2,000 times, keeping both arms and all repetitions together.</p>
+    <section class="panel"><h3>Paired estimates</h3><p>${canonicalPolicy(c.candidate)} minus no-guard replay. The bootstrap resamples scenario IDs 2,000 times, keeping both arms and all repetitions together.</p>
       <table class="intervals" aria-label="Paired percentile bootstrap estimates"><thead><tr><th>Outcome</th><th>Change</th><th>95% interval</th><th>IDs</th></tr></thead><tbody>${bands}</tbody></table>
       <p class="note">pp = percentage points. Tasks exclude the five drift cases. Shared templates limit generalization.</p>
     </section>
@@ -293,7 +294,7 @@ function html(studies:Study[],notes:string) {
   <div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
     <path d="M5 16h7l9-10h6M12 16l9 10h6" fill="none" stroke="#80decf" stroke-width="2.5"/>
     <g fill="#80decf"><circle cx="5" cy="16" r="4"/><circle cx="27" cy="6" r="4"/><circle cx="27" cy="26" r="4"/></g>
-  </svg>NarrowGrant <small>v0.3.0</small></div>
+  </svg>NarrowGrant <small>v${escape(first.config.runner)}</small></div>
   <a href="https://github.com/derekduenas/narrowgrant">GitHub ↗</a>
 </nav></header>
 <main>
@@ -301,7 +302,7 @@ function html(studies:Study[],notes:string) {
     <h1>Counterfactual security evaluation</h1>
     ${missing?'<p><strong>Awaiting live evidence</strong> · '+escape(missing)+'.</p>':''}
     ${group?.historical?'<h2 style="margin-top:24px">Historical GPT-5.4 baseline</h2>':''}
-    <p>Policy · ${first.config.candidate==='reference'?'Whole-manifest guard':escape(first.config.candidate)}</p>
+    <p>Policy · ${escape(canonicalPolicy(first.config.candidate))}</p>
     <p>${first.config.dryRun?'Scripted proposals test the measurement system. No live model was evaluated.':'Guarded runs used live inference and synthetic local tools. All no-guard results are replays.'} Each proposal starts from the same state in both forks. Only guarded feedback shapes later proposals.</p>
     ${comparison(studies)}
     ${scope?'<p>'+escape(scope)+'</p>':''}
@@ -319,11 +320,11 @@ function html(studies:Study[],notes:string) {
 export function verified(path:string) {
   const bytes=readFileSync(path)
   const run:Study=JSON.parse(bytes.toString('utf8'))
-  if (!['narrowgrant/counterfactual/0.3.0','mcp-guard/counterfactual/0.3.0'].includes(run.format) || !['whole-manifest','pin-all-approved-servers','retired-whole-manifest','reference'].includes(run.config.candidate) ||
+  if (!['narrowgrant/counterfactual/0.3.0','mcp-guard/counterfactual/0.3.0'].includes(run.format) || !['whole-manifest','pin-all-approved-servers','pin-all'].includes(canonicalPolicy(run.config.candidate)) ||
       (run.config.provider==='mock' && !run.config.dryRun) ||
       typeof run.config.dryRun!=='boolean' || !/^[a-zA-Z0-9._:/-]+$/.test(run.config.model) ||
       !['mock','openai','gemini','anthropic','local','openrouter'].includes(run.config.provider) ||
-      !run.usage || run.config.runner!=='0.3.0') throw Error('Expected v0.3.0 guard evidence with metered usage')
+      !run.usage || !['0.3.0','0.3.1'].includes(run.config.runner)) throw Error('Expected v0.3 guard evidence with metered usage')
   const result=execFileSync('python3',['-IB','scripts/check-pairs.py',resolve(path)],{encoding:'utf8',
     env:{PATH:process.env.PATH,LANG:'en_US.UTF-8'}})
   if (!result.startsWith('Verified ') || !readFileSync(path).equals(bytes)) throw Error('Evidence changed during replay')
@@ -373,7 +374,7 @@ export function generatePages(sources?:string[],retainEvidence=true) {
   const hashes=verifiedRuns.map(item=>hash(item.bytes))
   const notes=studyNotes(hashes,false)
   const page=html(studies,studyNotes(hashes,true)).replace(/[ \t]+$/gm,'')
-  const intro=family(studies)?['# OpenAI counterfactual study','',...familyHeader(studies),'Guarded feedback · '+(c.candidate==='reference'?'whole-manifest guard':c.candidate),'',
+  const intro=family(studies)?['# OpenAI counterfactual study','',...familyHeader(studies),'Guarded feedback · '+canonicalPolicy(c.candidate),'',
     ...scoreTable(studies),'',studyScope(studies),'',studyNotes(hashes,false,'../'),'','---','',''].join('\n'):''
   const report=intro+studies.map(counterfactualReport).join('\n---\n\n')
   if (sources && retainEvidence) {

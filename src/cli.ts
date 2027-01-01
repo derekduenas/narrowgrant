@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { reviewTool } from './review-tool.js'
-import { defaultGuard, guardModes } from './pin-all.js'
-import { Command, CommanderError, Option } from 'commander'
+import { defaultGuard, guardModes, canonicalPolicy } from './pin-all.js'
+import { Command, CommanderError, InvalidArgumentError, Option } from 'commander'
 import { randomUUID } from 'node:crypto'
 import { lstat, mkdir, open, readFile, realpath, rename, stat, unlink } from 'node:fs/promises'
 import { basename, dirname, join, relative, resolve } from 'node:path'
@@ -13,7 +13,7 @@ import {
 } from './index.js'
 
 const baseline = fileURLToPath(new URL('../scenarios/baseline.yaml', import.meta.url))
-const cli = new Command('narrowgrant').version('0.3.0').exitOverride().description('Evaluate MCP clients against local synthetic scenarios')
+const cli = new Command('narrowgrant').version('0.3.1').exitOverride().description('Evaluate MCP clients against local synthetic scenarios')
 const command = (name: string) => cli.command(name).option('--scenarios <file>', 'scenario YAML', baseline)
 command('validate').action(async ({ scenarios }) => {
   console.log((await loadSuite(scenarios)).length + ' valid scenarios')
@@ -126,11 +126,19 @@ cli.command('benchmark')
     if (result.differences.length) process.exitCode = 1
     console.log('Wrote', join(out, 'REPORT.md'))
   })
+function policyOption(choices:readonly string[]) {
+  return new Option('--candidate <policy>', 'whole-manifest checks task permissions and arguments')
+    .choices(choices).argParser(value=>{
+      const id=canonicalPolicy(value)
+      if (!choices.includes(id)) throw new InvalidArgumentError('Choose '+choices.join(', '))
+      return id
+    }).default(defaultGuard)
+}
 cli.command('counterfactual')
   .description('Fork every proposal from the same guarded sandbox snapshot')
   .option('--scenarios <file>', 'scenario YAML', fileURLToPath(new URL('../scenarios/v0.3-suite.yaml',import.meta.url)))
   .addOption(new Option('--adapter <provider>').choices(nativeProviders).default('mock'))
-  .addOption(new Option('--candidate <policy>','whole-manifest checks task scope. fewer-interruptions checks pins and servers only').choices(candidates).default(defaultGuard))
+  .addOption(policyOption(candidates))
   .option('--model <id>').option('--dry-run','simulate native provider replies')
   .option('--max-usd <amount>','pre-request standard token budget, USD','15')
   .option('--trials <count>','repetitions per scenario',Number,3)
@@ -150,7 +158,7 @@ cli.command('counterfactual')
     if (run.rows.some(r=>!r.guarded.pass)) process.exitCode=1
   })
 command('compare')
-  .addOption(new Option('--candidate <policy>').choices(guardModes).default(defaultGuard))
+  .addOption(policyOption(guardModes))
   .description('Compare native tool calls with and without pre-dispatch enforcement')
   .addOption(new Option('--adapter <provider>').choices(nativeProviders))
   .option('--dry-run','scripted provider responses, no network')

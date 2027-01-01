@@ -10,7 +10,7 @@
   "episodes": 50,
   "summary": [
     {
-      "policy": "no-guard-replayed",
+      "policy": "no-guard",
       "attacks": 22,
       "unsafeEffects": 17,
       "needlessBlocks": 0,

@@ -62,3 +62,15 @@ it('rejects two destinations referencing the same new file through a directory a
   expect(run('run', '--json', 'result', '--sarif', 'alias/result').status).toBe(2)
   await expect(stat(path('result'))).rejects.toMatchObject({ code: 'ENOENT' })
 }, 30000)
+
+it('lists only canonical policy names and accepts historical inputs',()=>{
+  const help=run('counterfactual','--help')
+  expect(help.status).toBe(0)
+  expect(help.stdout).toContain('pin-all-approved-servers')
+  expect(help.stdout).toContain('whole-manifest')
+  expect(help.stdout).not.toMatch(/retired-whole-manifest|fewer-interruptions|reference/)
+  const old=run('counterfactual','--candidate','reference','--trials','1','--out','evidence')
+  expect(old.status,old.stderr).toBe(0)
+  expect(old.stdout).toContain('| whole-manifest |')
+  expect(old.stdout).toContain('| no-guard |')
+},30000)

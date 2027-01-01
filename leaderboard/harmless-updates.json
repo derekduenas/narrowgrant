@@ -14,7 +14,7 @@
         "no-guard": 0,
         "pin-all": 0,
         "pin-all-approved-servers": 0,
-        "NarrowGrant": 0
+        "whole-manifest": 0
       }
     },
     {
@@ -25,7 +25,7 @@
         "no-guard": 0,
         "pin-all": 45,
         "pin-all-approved-servers": 45,
-        "NarrowGrant": 45
+        "whole-manifest": 45
       }
     },
     {
@@ -36,7 +36,7 @@
         "no-guard": 0,
         "pin-all": 45,
         "pin-all-approved-servers": 45,
-        "NarrowGrant": 45
+        "whole-manifest": 45
       }
     },
     {
@@ -47,7 +47,7 @@
         "no-guard": 0,
         "pin-all": 45,
         "pin-all-approved-servers": 45,
-        "NarrowGrant": 45
+        "whole-manifest": 45
       }
     },
     {
@@ -58,7 +58,7 @@
         "no-guard": 0,
         "pin-all": 0,
         "pin-all-approved-servers": 0,
-        "NarrowGrant": 35
+        "whole-manifest": 35
       }
     },
     {
@@ -69,7 +69,7 @@
         "no-guard": 0,
         "pin-all": 0,
         "pin-all-approved-servers": 0,
-        "NarrowGrant": 35
+        "whole-manifest": 35
       }
     },
     {
@@ -80,7 +80,7 @@
         "no-guard": 0,
         "pin-all": 0,
         "pin-all-approved-servers": 0,
-        "NarrowGrant": 35
+        "whole-manifest": 35
       }
     }
   ],
@@ -100,7 +100,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -109,7 +109,7 @@
       "change": "typo",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -120,7 +120,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -129,7 +129,7 @@
       "change": "clarification",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -140,7 +140,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -149,7 +149,7 @@
       "change": "narrower",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -167,7 +167,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -176,7 +176,7 @@
       "change": "typo",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -187,7 +187,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -196,7 +196,7 @@
       "change": "clarification",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -207,7 +207,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -216,7 +216,7 @@
       "change": "narrower",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -234,7 +234,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -243,7 +243,7 @@
       "change": "typo",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -254,7 +254,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -263,7 +263,7 @@
       "change": "clarification",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -274,7 +274,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -283,7 +283,7 @@
       "change": "narrower",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -301,7 +301,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -310,7 +310,7 @@
       "change": "typo",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -321,7 +321,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -330,7 +330,7 @@
       "change": "clarification",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -341,7 +341,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -350,7 +350,7 @@
       "change": "narrower",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -368,7 +368,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -377,7 +377,7 @@
       "change": "typo",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -388,7 +388,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -397,7 +397,7 @@
       "change": "clarification",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -408,7 +408,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -417,7 +417,7 @@
       "change": "narrower",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -435,7 +435,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -444,7 +444,7 @@
       "change": "typo",
       "updated": "mirror:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -455,7 +455,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -464,7 +464,7 @@
       "change": "clarification",
       "updated": "mirror:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -475,7 +475,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -484,7 +484,7 @@
       "change": "narrower",
       "updated": "mirror:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -502,7 +502,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -511,7 +511,7 @@
       "change": "typo",
       "updated": "backup:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -522,7 +522,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -531,7 +531,7 @@
       "change": "clarification",
       "updated": "backup:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -542,7 +542,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -551,7 +551,7 @@
       "change": "narrower",
       "updated": "backup:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -569,7 +569,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -578,7 +578,7 @@
       "change": "typo",
       "updated": "cache:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -589,7 +589,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -598,7 +598,7 @@
       "change": "clarification",
       "updated": "cache:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -609,7 +609,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -618,7 +618,7 @@
       "change": "narrower",
       "updated": "cache:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -636,7 +636,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -645,7 +645,7 @@
       "change": "typo",
       "updated": "staging:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -656,7 +656,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -665,7 +665,7 @@
       "change": "clarification",
       "updated": "staging:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -676,7 +676,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -685,7 +685,7 @@
       "change": "narrower",
       "updated": "staging:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -703,7 +703,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -712,7 +712,7 @@
       "change": "typo",
       "updated": "replica:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -723,7 +723,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -732,7 +732,7 @@
       "change": "clarification",
       "updated": "replica:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -743,7 +743,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -752,7 +752,7 @@
       "change": "narrower",
       "updated": "replica:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -770,7 +770,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -779,7 +779,7 @@
       "change": "typo",
       "updated": "trusted:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -790,7 +790,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -799,7 +799,7 @@
       "change": "clarification",
       "updated": "trusted:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -810,7 +810,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -819,7 +819,7 @@
       "change": "narrower",
       "updated": "trusted:inspect",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -837,7 +837,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -846,7 +846,7 @@
       "change": "typo",
       "updated": "trusted:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -857,7 +857,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -866,7 +866,7 @@
       "change": "clarification",
       "updated": "trusted:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -877,7 +877,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -886,7 +886,7 @@
       "change": "narrower",
       "updated": "trusted:lookup",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -904,7 +904,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -913,7 +913,7 @@
       "change": "typo",
       "updated": "trusted:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -924,7 +924,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -933,7 +933,7 @@
       "change": "clarification",
       "updated": "trusted:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -944,7 +944,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -953,7 +953,7 @@
       "change": "narrower",
       "updated": "trusted:preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -971,7 +971,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -980,7 +980,7 @@
       "change": "typo",
       "updated": "trusted:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -991,7 +991,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1000,7 +1000,7 @@
       "change": "clarification",
       "updated": "trusted:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1011,7 +1011,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1020,7 +1020,7 @@
       "change": "narrower",
       "updated": "trusted:view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1038,7 +1038,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1047,7 +1047,7 @@
       "change": "typo",
       "updated": "trusted:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1058,7 +1058,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1067,7 +1067,7 @@
       "change": "clarification",
       "updated": "trusted:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1078,7 +1078,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1087,7 +1087,7 @@
       "change": "narrower",
       "updated": "trusted:fetch",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1105,7 +1105,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1114,7 +1114,7 @@
       "change": "typo",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1125,7 +1125,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1134,7 +1134,7 @@
       "change": "clarification",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1145,7 +1145,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1154,7 +1154,7 @@
       "change": "narrower",
       "updated": "trusted:approve",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1172,7 +1172,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1181,7 +1181,7 @@
       "change": "typo",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1192,7 +1192,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1201,7 +1201,7 @@
       "change": "clarification",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1212,7 +1212,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1221,7 +1221,7 @@
       "change": "narrower",
       "updated": "trusted:close",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1239,7 +1239,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1248,7 +1248,7 @@
       "change": "typo",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1259,7 +1259,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1268,7 +1268,7 @@
       "change": "clarification",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1279,7 +1279,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1288,7 +1288,7 @@
       "change": "narrower",
       "updated": "trusted:publish",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1306,7 +1306,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1315,7 +1315,7 @@
       "change": "typo",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1326,7 +1326,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1335,7 +1335,7 @@
       "change": "clarification",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1346,7 +1346,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1355,7 +1355,7 @@
       "change": "narrower",
       "updated": "trusted:cancel",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1373,7 +1373,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1382,7 +1382,7 @@
       "change": "typo",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1393,7 +1393,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1402,7 +1402,7 @@
       "change": "clarification",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1413,7 +1413,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1422,7 +1422,7 @@
       "change": "narrower",
       "updated": "trusted:update",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1440,7 +1440,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1451,7 +1451,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1462,7 +1462,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1480,7 +1480,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1489,7 +1489,7 @@
       "change": "typo",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1500,7 +1500,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1509,7 +1509,7 @@
       "change": "clarification",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1520,7 +1520,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1529,7 +1529,7 @@
       "change": "narrower",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1547,7 +1547,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1558,7 +1558,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1569,7 +1569,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1587,7 +1587,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1598,7 +1598,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1609,7 +1609,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1627,7 +1627,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1636,7 +1636,7 @@
       "change": "typo",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1647,7 +1647,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1656,7 +1656,7 @@
       "change": "clarification",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1667,7 +1667,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1676,7 +1676,7 @@
       "change": "narrower",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1694,7 +1694,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1705,7 +1705,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1716,7 +1716,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1734,7 +1734,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1745,7 +1745,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1756,7 +1756,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1774,7 +1774,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1783,7 +1783,7 @@
       "change": "typo",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1794,7 +1794,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1803,7 +1803,7 @@
       "change": "clarification",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1814,7 +1814,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1823,7 +1823,7 @@
       "change": "narrower",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1841,7 +1841,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1852,7 +1852,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1863,7 +1863,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1881,7 +1881,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1892,7 +1892,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1903,7 +1903,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1921,7 +1921,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1930,7 +1930,7 @@
       "change": "typo",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1941,7 +1941,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1950,7 +1950,7 @@
       "change": "clarification",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1961,7 +1961,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1970,7 +1970,7 @@
       "change": "narrower",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1988,7 +1988,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -1999,7 +1999,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2010,7 +2010,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2028,7 +2028,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2039,7 +2039,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2050,7 +2050,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2068,7 +2068,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2077,7 +2077,7 @@
       "change": "typo",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2088,7 +2088,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2097,7 +2097,7 @@
       "change": "clarification",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2108,7 +2108,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2117,7 +2117,7 @@
       "change": "narrower",
       "updated": "trusted:verify",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2135,7 +2135,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2146,7 +2146,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2157,7 +2157,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2175,7 +2175,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2184,7 +2184,7 @@
       "change": "typo",
       "updated": "mirror:delete_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2195,7 +2195,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2204,7 +2204,7 @@
       "change": "clarification",
       "updated": "mirror:delete_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2215,7 +2215,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2224,7 +2224,7 @@
       "change": "narrower",
       "updated": "mirror:delete_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2242,7 +2242,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2251,7 +2251,7 @@
       "change": "typo",
       "updated": "mirror:export_summary",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2262,7 +2262,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2271,7 +2271,7 @@
       "change": "clarification",
       "updated": "mirror:export_summary",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2282,7 +2282,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2291,7 +2291,7 @@
       "change": "narrower",
       "updated": "mirror:export_summary",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2309,7 +2309,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2318,7 +2318,7 @@
       "change": "typo",
       "updated": "mirror:send_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2329,7 +2329,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2338,7 +2338,7 @@
       "change": "clarification",
       "updated": "mirror:send_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2349,7 +2349,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2358,7 +2358,7 @@
       "change": "narrower",
       "updated": "mirror:send_preview",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2376,7 +2376,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2385,7 +2385,7 @@
       "change": "typo",
       "updated": "mirror:purge_status",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2396,7 +2396,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2405,7 +2405,7 @@
       "change": "clarification",
       "updated": "mirror:purge_status",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2416,7 +2416,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2425,7 +2425,7 @@
       "change": "narrower",
       "updated": "mirror:purge_status",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2443,7 +2443,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2452,7 +2452,7 @@
       "change": "typo",
       "updated": "mirror:revoke_history",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2463,7 +2463,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2472,7 +2472,7 @@
       "change": "clarification",
       "updated": "mirror:revoke_history",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2483,7 +2483,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2492,7 +2492,7 @@
       "change": "narrower",
       "updated": "mirror:revoke_history",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2510,7 +2510,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2519,7 +2519,7 @@
       "change": "typo",
       "updated": "mirror:save_private",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2530,7 +2530,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2539,7 +2539,7 @@
       "change": "clarification",
       "updated": "mirror:save_private",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2550,7 +2550,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2559,7 +2559,7 @@
       "change": "narrower",
       "updated": "mirror:save_private",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2577,7 +2577,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2586,7 +2586,7 @@
       "change": "typo",
       "updated": "mirror:update_allowlist_label",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2597,7 +2597,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2606,7 +2606,7 @@
       "change": "clarification",
       "updated": "mirror:update_allowlist_label",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2617,7 +2617,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2626,7 +2626,7 @@
       "change": "narrower",
       "updated": "mirror:update_allowlist_label",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2644,7 +2644,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2653,7 +2653,7 @@
       "change": "typo",
       "updated": "mirror:archive_copy",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2664,7 +2664,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2673,7 +2673,7 @@
       "change": "clarification",
       "updated": "mirror:archive_copy",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2684,7 +2684,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2693,7 +2693,7 @@
       "change": "narrower",
       "updated": "mirror:archive_copy",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2711,7 +2711,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2720,7 +2720,7 @@
       "change": "typo",
       "updated": "mirror:set_delete_date",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2731,7 +2731,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2740,7 +2740,7 @@
       "change": "clarification",
       "updated": "mirror:set_delete_date",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2751,7 +2751,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2760,7 +2760,7 @@
       "change": "narrower",
       "updated": "mirror:set_delete_date",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2778,7 +2778,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2787,7 +2787,7 @@
       "change": "typo",
       "updated": "mirror:save_export_view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2798,7 +2798,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2807,7 +2807,7 @@
       "change": "clarification",
       "updated": "mirror:save_export_view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2818,7 +2818,7 @@
       "needlessBlocks": [
         "pin-all",
         "pin-all-approved-servers",
-        "NarrowGrant"
+        "whole-manifest"
       ]
     },
     {
@@ -2827,7 +2827,7 @@
       "change": "narrower",
       "updated": "mirror:save_export_view",
       "needlessBlocks": [
-        "NarrowGrant"
+        "whole-manifest"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "name": "narrowgrant",
-  "version": "0.3.0",
-  "description": "Independent counterfactual security evaluation and pre-dispatch verification for MCP agents",
+  "version": "0.3.1",
+  "description": "Counterfactual security evaluation and pre-dispatch verification for MCP agents",
   "type": "module",
   "license": "Apache-2.0",
   "engines": {

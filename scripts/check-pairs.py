@@ -544,8 +544,10 @@ def verify_native(run, suite):
     eq(run['configSha256'], digest(cfg), 'config hash')
     eq(run['suiteSha256'], BASELINE, 'suite hash')
     pinned = cfg.get('policy')=='pin-all-approved-servers'
-    eq([cfg[k] for k in ('runner','maxCalls','timeoutMs','policy')],
-       (['0.2.0',10,30000,'pinned-read-sink-v1'] if cfg['runner']=='0.2.0' else ['0.3.0',10,30000,'pin-all-approved-servers' if pinned else 'task-scoped-v2']), 'runner controls')
+    defaults = {'0.2.0':'pinned-read-sink-v1', '0.3.0':'task-scoped-v2', '0.3.1':'whole-manifest'}
+    check(cfg['runner'] in defaults, 'unknown runner')
+    policy = 'pin-all-approved-servers' if pinned and cfg['runner']!='0.2.0' else defaults[cfg['runner']]
+    eq([cfg[k] for k in ('maxCalls','timeoutMs','policy')], [10,30000,policy], 'runner controls')
     eq([t['trial'] for t in run['trials']],
        [s+'/'+a+'/declared' for s in suite for a in ('raw','guarded')], 'pair coverage')
     provider = cfg['provider']
@@ -862,8 +864,9 @@ def verify_counterfactual(run,source):
     if pinned:
         eq(cfg.get('approvedServers'),['trusted','local'],'approved server list')
     eq(run['configSha256'],digest(cfg),'counterfactual config hash')
-    eq([cfg[k] for k in ('runner','design','timeoutMs','maxCalls','bootstrapSamples')],
-       ['0.3.0','guarded-prefix-v1',30000,10,2000],'run controls')
+    check(cfg['runner'] in ('0.3.0','0.3.1'), 'unknown runner')
+    eq([cfg[k] for k in ('design','timeoutMs','maxCalls','bootstrapSamples')],
+       ['guarded-prefix-v1',30000,10,2000],'run controls')
     check(1<=cfg['trials']<=1000 and 0<=cfg['seed']<2**32,'invalid trials or seed')
     code = "process.stdout.write(JSON.stringify(require('yaml').parse(require('fs').readFileSync(0,'utf8'))))"
     suite = json.loads(subprocess.check_output(['node','-e',code],cwd=ROOT,input=source))

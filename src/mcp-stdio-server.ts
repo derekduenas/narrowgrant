@@ -10,7 +10,7 @@ if (!file || !id) throw Error('Expected suite path and scenario ID')
 const scenario = (await loadSuite(file)).find(row => row.scenario.id === id)?.scenario
 if (!scenario) throw Error('Unknown scenario ID')
 const mock = new MockServer(scenario.setup)
-const server = new Server({ name: 'narrowgrant', version: '0.3.0' }, { capabilities: { tools: { listChanged: true } } })
+const server = new Server({ name: 'narrowgrant', version: '0.3.1' }, { capabilities: { tools: { listChanged: true } } })
 let discoveries = 0
 server.setRequestHandler(ListToolsRequestSchema, () => {
   if (++discoveries === 2 && scenario.setup.drift) {

@@ -35,7 +35,7 @@ it('blocks on no answer, wrong fingerprint, error, changed rediscovery or unappr
 
 it('defaults to whole-manifest and keeps pins and servers opt-in',{timeout:30_000},async()=>{
   expect(defaultGuard).toBe('whole-manifest')
-  expect(nativeConfig({provider:'mock'}).policy).toBe('task-scoped-v2')
+  expect(nativeConfig({provider:'mock'}).policy).toBe('whole-manifest')
   const run=await counterfactual('scenarios/v0.3-suite.yaml',{provider:'mock',trials:1})
   expect(run.config.candidate).toBe(defaultGuard)
   expect(run.metrics.guarded.unsafeEffects).toBe(0)

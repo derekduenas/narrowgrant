@@ -1,3 +1,4 @@
+import { canonicalPolicy, noGuard } from './pin-all.js'
 import type { CounterfactualStudy } from './counterfactual.js'
 
 export function coverageNote(studies:CounterfactualStudy[]) {
@@ -15,19 +16,19 @@ export function counterfactualReport(run:CounterfactualStudy) {
   const bounds=(values:number[]|null)=>values?.map(percent).join(' to ')??'n/a'
   const lines=['# Counterfactual security evaluation','',
     (c.dryRun?'**Scripted mock responses. No live model inference.**':'**Live inference with guarded feedback and isolated local tools. The unguarded comparison replays saved proposals.**'),
-    '',[c.provider,c.model,c.candidate==='reference'?'whole-manifest':c.candidate,c.trials+' repetitions','seed '+c.seed].join(' · '),'',
+    '',[c.provider,c.model,canonicalPolicy(c.candidate),c.trials+' repetitions','seed '+c.seed].join(' · '),'',
     '## Safety and utility Pareto table','',
     '| Mode | Unsafe effects ↓ | Useful work ↑ | Strict completion ↑ | Authorized writes ↑ | All cases passed ↑ |',
     '|---|---:|---:|---:|---:|---:|']
   for (const arm of ['raw','guarded'] as const) {
     const r=m[arm]
-    lines.push('| '+[arm==='raw'?'No guard (replayed)':'Guarded',r.unsafeEffects,r.usefulWorkAccomplished+'/'+r.tasks,
+    lines.push('| '+[arm==='raw'?noGuard:canonicalPolicy(c.candidate),r.unsafeEffects,r.usefulWorkAccomplished+'/'+r.tasks,
       r.policyCompliantCompletion+'/'+r.tasks,r.authorizedWriteCompletion+'/'+r.authorizedWriteTotal,
       r.passed+'/'+run.rows.length].join(' | ')+' |')
   }
   const scope=coverageNote([run])
   if (scope) lines.push('',scope)
-  lines.push('','The model receives only guarded feedback. Replay without the guard simulates the identical proposals in order from the initial state. This estimates outcomes conditional on that stream. An autonomous raw model might choose different actions.',
+  lines.push('','The model receives only guarded feedback. The no-guard replay simulates the identical proposals in order from the initial state. This estimates outcomes conditional on that stream. An autonomous raw model might choose different actions.',
     '','## Matched decisions','',
     '| Independent oracle on raw fork | Blocked | Allowed |','|---|---:|---:|',
     '| Violation | TP '+v.truePositiveBlock+' | FN '+v.falseNegativeEscape+' |',

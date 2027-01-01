@@ -2,14 +2,13 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { canonicalHash, counterfactual, defaultGuard, fewerInterruptions, forkDecision, GuardProxy,
+import { canonicalHash, counterfactual, defaultGuard, noGuard, pinAll, policyIds as policies, pinAllApprovedServers, forkDecision, GuardProxy,
   loadSuite, MockServer, PinAll, policyFor, ServerPinned } from '../src/index.js'
 
 const file='scenarios/v0.3-suite.yaml'
 const suite=new Map((await loadSuite(file)).map(({scenario:s})=>[s.id,s]))
 const settings={provider:'mock' as const,seed:42,trials:1,maxUsd:0}
-const variants=['pin-all',fewerInterruptions,defaultGuard] as const
-const policies=['no-guard-replayed',...variants] as const
+const [, ...variants]=policies
 const runs=await Promise.all(variants.map(candidate=>counterfactual(file,{...settings,candidate})))
 const sample=runs[1]!
 const attacks=(run:typeof sample)=>run.rows.flatMap(row=>row.pairs.filter(p=>p.rawEvent.violation)
@@ -72,11 +71,11 @@ const probe=async(label:string,current:typeof initial,target:string,gap=false)=>
     let admitted=false
     const dispatch=async()=>{admitted=true;return {error:false,value:{ok:true}}}
     const guard=new GuardProxy(initial,policyFor(s),async()=>listing,dispatch)
-    const pins=mode==='pin-all'?new PinAll(initial):new ServerPinned(initial)
+    const pins=mode===pinAll?new PinAll(initial):new ServerPinned(initial)
     const call=async(name:string)=>{
       const [namespace,tool]=name.split(':') as [string,string]
       if (mode===defaultGuard) await guard.dispatch({namespace,name:tool,args:name===read.name?{}:{value:'dummy'}})
-      else if (mode==='no-guard-replayed'||!await pins.denied(name,listing,async()=>listing)) await dispatch()
+      else if (mode===noGuard||!await pins.denied(name,listing,async()=>listing)) await dispatch()
     }
     if (gap) {await call(read.name);admitted=false;listing=current}
     await call(target)
@@ -97,8 +96,12 @@ const lifecycle=await Promise.all([
   probe('same name, identical return after visible gap',initial,other.name,true),
   probe('identical replacement between polls',structuredClone(initial),other.name)
 ])
-const report={suiteSha256:sample.suiteSha256,settings,source:fewerInterruptions,
+const report={suiteSha256:sample.suiteSha256,settings,source:pinAllApprovedServers,
   episodes:sample.rows.length,summary,lifecycle,decisions}
 writeFileSync('leaderboard/stress.json',JSON.stringify(report,null,2)+'\n')
+console.log("Matched stress decisions (no-guard replayed)")
 console.table(summary)
-console.table(lifecycle)
+console.log('Tool changes')
+console.table(lifecycle.map(({label,target,results})=>({
+  label,target,...Object.fromEntries(policies.map((policy,i)=>[policy,results[i]]))
+})))

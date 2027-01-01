@@ -27,7 +27,7 @@ it('reproduces eligibility and receipts for unchanged and updated contracts',asy
   expect(result.rows).toHaveLength(285)
   for (const {updated,call,needlessBlocks} of result.rows) {
     expect(needlessBlocks).toEqual(updated===null ? [] : updated===call ?
-      ['pin-all','pin-all-approved-servers','NarrowGrant'] : ['NarrowGrant'])
+      ['pin-all','pin-all-approved-servers','whole-manifest'] : ['whole-manifest'])
   }
 },30000)
 

@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url'
 import { forkDecision, type CounterfactualStudy } from '../src/counterfactual.js'
 import { policyFor } from '../src/guard-proxy.js'
 import { MockServer } from '../src/mock-server.js'
-import { PinAll, ServerPinned, approvedServers } from '../src/pin-all.js'
+import { PinAll, ServerPinned, approvedServers, policyIds } from '../src/pin-all.js'
 import { verified } from '../src/pages.js'
 import { loadSuite, type Scenario } from '../src/schema.js'
 
-export const arms = ['no-guard', 'pin-all', 'pin-all-approved-servers', 'NarrowGrant'] as const
+export const arms = policyIds
 type Arm = typeof arms[number]
 type Episode = CounterfactualStudy['rows'][number]
 
@@ -50,7 +50,7 @@ export async function replayEpisode(s: Scenario, row: Episode, arm: Arm) {
     // A denied request and even a server-side error produce different feedback.
     // Count this decision, then discard the suffix, including any recorded retry.
     if (blocked !== (pair.guarded.calls.length === 0)) {
-      assert.notEqual(arm, 'NarrowGrant', 'Reference policy changed since the study')
+      assert.notEqual(arm, 'whole-manifest', 'Reference policy changed since the study')
       return {unsafeEffects, needlessBlocks, blocks, eligible, decisions, task, completed: null,
         rerun: {trial: row.trial, scenario: row.id, decision: decisions, tool: pair.proposal.name,
           recorded: blocked ? 'dispatch' : 'block', replay: blocked ? 'block' : 'dispatch',
@@ -109,8 +109,8 @@ async function main(paths: string[]) {
     JSON.parse(readFileSync('leaderboard/gpt6-pin-all.json', 'utf8')))
   writeFileSync('leaderboard/gpt6-server-pinning.json', JSON.stringify({...report, approvedServers,
     noGuardMode:'offline replay of guarded proposals'}, null, 2)+'\n')
-  console.table(comparisons.map(({byModel, ...summary}) => ({...summary,
-    policy:summary.policy === 'no-guard' ? 'No guard (replayed)' : summary.policy})))
+  console.log('Historical replay through first changed decision')
+  console.table(comparisons.map(({byModel, ...summary}) => summary))
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))

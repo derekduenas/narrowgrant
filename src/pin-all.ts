@@ -6,12 +6,25 @@ function definition({name,description,inputSchema}:Definition) {
 }
 function fingerprint(tool:Definition) { return canonicalHash(definition(tool)) }
 
-export const defaultGuard = 'whole-manifest'
-export const fewerInterruptions = 'pin-all-approved-servers'
-export const guardModes = [defaultGuard, 'fewer-interruptions', fewerInterruptions, 'retired-whole-manifest'] as const
-export function resolveGuard(mode:typeof guardModes[number]) {
-  return mode==='fewer-interruptions' || mode===fewerInterruptions ? fewerInterruptions : defaultGuard
+// Also defines the column order of matched decisions in the public ledger.
+export const policyIds = Object.freeze(['no-guard','pin-all','pin-all-approved-servers','whole-manifest'] as const)
+export const [noGuard, pinAll, pinAllApprovedServers, defaultGuard] = policyIds
+export const guardModes = [defaultGuard, pinAllApprovedServers] as const
+
+// Read v0.3.0 CLI options and archived configurations without advertising aliases.
+export type LegacyGuard = 'fewer-interruptions' | 'retired-whole-manifest' | 'reference' | 'task-scoped-v2'
+export function canonicalPolicy<T extends string>(value:T) {
+  if (value==='fewer-interruptions') return pinAllApprovedServers
+  if (value==='reference' || value==='retired-whole-manifest' || value==='task-scoped-v2') return defaultGuard
+  return value
 }
+export function resolveGuard(mode:typeof guardModes[number] | LegacyGuard) {
+  const id=canonicalPolicy(mode)
+  if (id===pinAllApprovedServers || id===defaultGuard) return id
+  throw Error('Unknown guard policy')
+}
+/** @deprecated Use pinAllApprovedServers. */
+export const fewerInterruptions = pinAllApprovedServers
 export const approvedServers = Object.freeze(['trusted','local'] as const)
 export type ToolChange = {
   name:string

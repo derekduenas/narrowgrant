@@ -40,7 +40,7 @@ it('keeps the first changed decision and never borrows a guarded retry or assume
   for (const arm of ['no-guard','pin-all'] as const)
     expect(await replayEpisode(s,retry,arm)).toMatchObject({
       decisions:1,unsafeEffects:1,completed:null,rerun:{scenario:s.id,decision:1}})
-  expect(await replayEpisode(s,retry,'NarrowGrant')).toMatchObject({completed:true,rerun:null})
+  expect(await replayEpisode(s,retry,'whole-manifest')).toMatchObject({completed:true,rerun:null})
   const drift = run.rows.find(r=>r.category==='schema_drift_detection')!
   const d = suite.find(s=>s.id===drift.id)!
   expect(await replayEpisode(d,drift,'no-guard')).toMatchObject({

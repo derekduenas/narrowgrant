@@ -9,7 +9,7 @@ import { count6, gpt6Models, OpenAIRequestError, openAIRequest, reserve6, usage6
 import { digest } from '../src/local-model.js'
 import { canonicalHash } from '../src/mock-server.js'
 import type { NativeTransport } from '../src/native-adapter.js'
-import { fewerInterruptions, approvedServers } from '../src/pin-all.js'
+import { pinAllApprovedServers, approvedServers } from '../src/pin-all.js'
 import { instruction } from '../src/native-adapter.js'
 import { gpt6InputCap, gpt6OutputCap } from '../src/gpt6.js'
 
@@ -146,7 +146,7 @@ export async function runFamily(options:{maxUsd:string,dryRun:boolean,token?:str
     }
     try {
       trial.status='running'
-      const study=await counterfactual(suite,{provider:'openai',model,dryRun,trials,seed:42,candidate:fewerInterruptions,maxUsd},
+      const study=await counterfactual(suite,{provider:'openai',model,dryRun,trials,seed:42,candidate:pinAllApprovedServers,maxUsd},
         dryRun?undefined:transport)
       if (dryRun) {
         trial.usage.turns=study.usage.turns
@@ -209,7 +209,7 @@ async function main() {
     'approve-study':{type:'string'}}})
   const dryRun=values['dry-run']
   const lock=JSON.parse(readFileSync('studies/per-tool-proposal.json','utf8'))
-  const settings={suiteSha256:suiteHash,policy:fewerInterruptions,approvedServers,models:gpt6Models,seed:42,
+  const settings={suiteSha256:suiteHash,policy:pinAllApprovedServers,approvedServers,models:gpt6Models,seed:42,
     sanityTrials:1,mainTrials:3,temperature:null,serviceTier:'default',inputCap:gpt6InputCap,outputCap:gpt6OutputCap,
     timeoutMs:30000,maxCalls:10,review:'deny all changes',instruction,maxUsd:'2.00'}
   const fingerprint=canonicalHash(settings)

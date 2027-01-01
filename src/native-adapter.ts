@@ -1,4 +1,4 @@
-import { defaultGuard, guardModes, resolveGuard, fewerInterruptions } from './pin-all.js'
+import { defaultGuard, guardModes, resolveGuard, type LegacyGuard } from './pin-all.js'
 import { freeEndpoint, freeModel, openaiTariff, tariffs, tokenCostNano } from './budget.js'
 import {count6,decode6,gpt6,gpt6InputCap,gpt6OutputCap,openAIRequest,responsesUrl,usage6} from './gpt6.js'
 import { createHash } from 'node:crypto'
@@ -10,7 +10,7 @@ export const nativeProviders = ['mock','openai','anthropic','gemini','local','op
 export type NativeProvider = typeof nativeProviders[number]
 export type NativeOptions = {
   provider: NativeProvider
-  guard?: typeof guardModes[number]
+  guard?: typeof guardModes[number] | LegacyGuard
   model?: string
   dryRun?: boolean
   inputRate?: number
@@ -60,7 +60,7 @@ export function nativeConfig(options: NativeOptions) {
       inputCap:gpt6InputCap,outputCap:gpt6OutputCap,cachedRate:responseModel.cachedRate}:{}),
     inputRate: rate.parse(dryRun ? 0 : options.inputRate ?? (custom ? null : input)),
     outputRate: rate.parse(dryRun ? 0 : options.outputRate ?? (custom ? null : output)),
-    instruction, runner: '0.3.0', policy: resolveGuard(options.guard??defaultGuard)===fewerInterruptions ? fewerInterruptions : 'task-scoped-v2' }
+    instruction, runner: '0.3.1', policy: resolveGuard(options.guard??defaultGuard) }
 }
 export type NativeConfig = ReturnType<typeof nativeConfig>
 type Json = Record<string,unknown>

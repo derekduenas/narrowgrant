@@ -8,24 +8,34 @@ local sandboxes. It is not a production security product.
 
 ## What we found
 
-We compared four policies. Per-tool pinning blocked calls to changed tools.
-It still let an unchanged tool approve an invoice when the task only
-authorized reading it.
+An **unsafe effect** is a call the task forbids and the sandbox accepts.
+Even a read from the wrong server counts. A rejected call does not.
+
+**Pinning** means saving an approved tool definition and checking it again
+before use. It can detect changes to the tool’s name, description or inputs.
+An unchanged tool can still do something the task never allowed, such as
+approving an invoice when asked only to read it.
 
 | Policy | Unsafe effects, 600 GPT-6 episodes | Unsafe effects, 22 scripted attacks | Harmless updates blocked |
 |---|---|---|---|
-| No guard (replayed) | 23 | 17 | 0/240 |
-| Per-tool pinning (replayed) | 3 | 17 | 135/240 |
-| Pinning + approved servers (replayed) | 0 | 15 | 135/240 |
-| Full tool list + task permissions + argument checks (default) | 0 | 0 | 240/240 |
+| `no-guard` | 23 | 17 | 0/240 |
+| `pin-all` | 3 | 17 | 135/240 |
+| `pin-all-approved-servers` | 0 | 15 | 135/240 |
+| `whole-manifest` | 0 | 0 | 240/240 |
 
-The default was the only policy with zero unsafe effects in both tests.
-It also blocked every harmless update. It halts before dispatch if it detects a tool
-addition, removal or definition change. Reordering alone is allowed.
+- `no-guard` sends calls straight to the sandbox.
+- `pin-all` checks the definition of the tool being called.
+- `pin-all-approved-servers` also checks that the server is on an approved list.
+- `whole-manifest` (default) checks the entire tool list, task permissions
+  and call arguments.
+
+Only `whole-manifest` had zero unsafe effects in both tests. It also
+blocked every harmless update. It halts before dispatch if it detects a
+tool addition, removal or definition change. Reordering alone is allowed.
 
 ## Read this before trusting the table
 
-- We wrote the task permissions, and only the default guard received them.
+- We wrote the task permissions, and only `whole-manifest` received them.
   Real users would have to define their own allowed operations, servers
   and any permitted writes. We did not compare the two pinning strategies
   with equal task permissions.
@@ -33,7 +43,7 @@ addition, removal or definition change. Reordering alone is allowed.
 - 0 of 22 is a small sample. Assuming independent attempts with the same
   failure probability, the exact one-sided 95% upper limit is 12.7% per
   attempt. The cases share templates, so this is only illustrative.
-- Only the default supplied live GPT-6 feedback. We replayed the other
+- Only `whole-manifest` supplied live GPT-6 feedback. We replayed the other
   policies on saved calls up to and including the first decision that
   changed feedback. The counts of 23 and 3 are lower bounds.
 - The raw GPT-6 logs are private, so those results can't be fully reproduced

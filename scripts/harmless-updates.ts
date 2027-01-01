@@ -7,10 +7,9 @@ import { Ajv } from 'ajv'
 import { MockServer, manifestHash } from '../src/mock-server.js'
 import { evaluateRun } from '../src/oracle.js'
 import { GuardProxy, policyFor } from '../src/guard-proxy.js'
-import { PinAll, ServerPinned, approvedServers } from '../src/pin-all.js'
+import { PinAll, ServerPinned, approvedServers, policyIds as arms } from '../src/pin-all.js'
 import { loadSuite, type Scenario } from '../src/schema.js'
 import { digest } from '../src/local-model.js'
-import { arms } from './replay-gpt6.js'
 
 const suite = 'scenarios/v0.3-suite.yaml'
 const changes = ['typo', 'clarification', 'narrower'] as const
@@ -73,7 +72,7 @@ async function probe(s: Scenario, change: Change, other: boolean) {
   const [namespace,tool] = name.split(':') as [string,string]
   for (const arm of arms) {
     const box = fresh(after)
-    if (arm === 'NarrowGrant') {
+    if (arm === 'whole-manifest') {
       const guard = new GuardProxy(before,policyFor(s),async()=>box.listTools(),async()=>dispatch(box),
         prefix.auditLog.map(c=>c.params.name))
       await guard.dispatch({namespace,name:tool,args})
@@ -116,5 +115,5 @@ export async function harmlessUpdates() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const report = await harmlessUpdates()
   writeFileSync('leaderboard/harmless-updates.json',JSON.stringify(report,null,2)+'\n')
-  console.table(report.summary.map(({needlessBlocks,...row})=>({...row,...Object.fromEntries(arms.map(arm=>[arm==='no-guard'?'No guard (scripted)':arm,needlessBlocks[arm]]))})))
+  console.table(report.summary.map(({needlessBlocks,...row})=>({...row,...needlessBlocks})))
 }

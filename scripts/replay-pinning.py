@@ -86,9 +86,10 @@ def main(paths):
         for row in run['rows']:
             counts.update(measure(suite[row['id']], row))
         m = run['metrics']
-        results[model] = dict(evidenceSha256=expected[model], withoutGuard=m['raw']['unsafeEffects'],
-                              schemaOnly=dict(counts), narrowGrant=dict(unsafeEffects=m['guarded']['unsafeEffects'],
-                              falseRefusals=m['falseRefusals'], authorized=m['authorized']))
+        results[model] = {
+            'evidenceSha256':expected[model], 'no-guard':m['raw']['unsafeEffects'], 'pin-all':dict(counts),
+            'whole-manifest':dict(unsafeEffects=m['guarded']['unsafeEffects'],
+                                  falseRefusals=m['falseRefusals'], authorized=m['authorized'])}
     check(set(results) == set(expected), 'Need all seven private main bundles listed in leaderboard/study-inputs.json')
     report = dict(suiteSha256=sha256(source).hexdigest(), models=results)
     print(json.dumps(report, sort_keys=True, indent=2))

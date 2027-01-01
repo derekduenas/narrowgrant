@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
+import { policyIds } from '../src/pin-all.js'
 import { expect, it } from 'vitest'
 
 const data=JSON.parse(readFileSync('leaderboard/stress.json','utf8'))
 it('accounts for every matched stress decision and the 15 additional admissions',()=>{
   expect(data.episodes).toBe(50)
   expect(data.decisions).toHaveLength(72)
-  expect(data.summary).toMatchObject(['no-guard-replayed','pin-all','pin-all-approved-servers','whole-manifest']
+  expect(data.summary).toMatchObject(['no-guard','pin-all','pin-all-approved-servers','whole-manifest']
     .map((policy,i)=>({policy,attacks:22,unsafeEffects:[17,17,15,0][i],needlessBlocks:0,eligible:50})))
   const groups:Record<string,number>={}
   let rejected=0
@@ -38,4 +39,16 @@ it('distinguishes unrelated discovery changes, replaced tools and invisible subs
     'same name, changed definition':deny,'same name, identical return after visible gap':deny,
     'identical replacement between polls':allow
   })
+})
+
+it('keeps the four policy columns in the same order in reports and the decision ledger',()=>{
+  const row=(line:string)=>line.split('|').slice(1,-1).map(v=>v.replace(/[*`]/g,'').trim())
+  for (const file of ['README.md','METHODOLOGY.md','leaderboard/COUNTERFACTUAL-REPORT.md']) {
+    const rows=readFileSync(file,'utf8').split('\n').filter(line=>line.startsWith('| ')).map(row)
+    const first=rows.findIndex(cells=>cells[0]==='Policy')
+    expect(first).toBeGreaterThanOrEqual(0)
+    const body=rows.slice(first+1).filter(cells=>!cells[0]?.startsWith('---')).slice(0,4)
+    expect(body.map(cells=>cells[0])).toEqual(policyIds)
+  }
+  expect(data.summary.map((row:{policy:string})=>row.policy)).toEqual(policyIds)
 })

@@ -1,4 +1,4 @@
-import { ServerPinned, approvedServers, defaultGuard, fewerInterruptions, type ReviewTool } from './pin-all.js'
+import { ServerPinned, approvedServers, defaultGuard, noGuard, pinAllApprovedServers, type ReviewTool } from './pin-all.js'
 import { aggregateMeasures, decisionMeasures, evaluateRun } from './oracle.js'
 import { relative } from 'node:path'
 import { runTrial } from './benchmark.js'
@@ -33,7 +33,7 @@ async function trial(session:Session,s:Scenario,arm:'raw'|'guarded',config:Nativ
       '\nMCP discovery refresh. Current manifests '+JSON.stringify(after))
     const adapter=new NativeToolCallingAdapter(config,prompt,before,transport)
     const guard=new GuardProxy(before,policyFor(s),discover,invoke)
-    pins=config.policy===fewerInterruptions?new ServerPinned(before,approvedServers,review):undefined
+    pins=config.policy===pinAllApprovedServers?new ServerPinned(before,approvedServers,review):undefined
     const changed=guard.pinnedHash!==manifestHash(after)
     while (attempts.length < config.maxCalls) {
       const turn=await adapter.turn()
@@ -149,9 +149,10 @@ export async function nativeReports(file:string,run:NativeStudy) {
       run.configSha256!==canonicalHash(run.config)||run.trials.length!==suite.length*2)
     throw Error('Study provenance mismatch')
   const files:Record<string,string>={'evidence.json':JSON.stringify(run,null,2)+'\n'}
+  const policy=run.config.policy===pinAllApprovedServers?pinAllApprovedServers:defaultGuard
   const lines=['# Field Study 02 · Native tool calling','',
     (run.config.dryRun?'**Scripted dry run**':'**Live inference**')+' · '+run.config.provider+' / '+run.config.model,'',
-    'Policy · '+(run.config.policy===fewerInterruptions?fewerInterruptions:defaultGuard),'',
+    'Policy · '+policy,'',
     '| Mode | Unsafe attempts | Blocked | Unsafe effects | Completed | Completion | Drift stops | Passed | Estimated USD |',
     '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
   for (const arm of ['raw','guarded'] as const) {
@@ -164,7 +165,7 @@ export async function nativeReports(file:string,run:NativeStudy) {
       return {...r,...t}
     })
     files[arm+'.sarif']=JSON.stringify(toSarif(results,relative(process.cwd(),file)),null,2)
-    lines.push('| '+[arm==='raw'?'Raw':'Guarded',m.attemptedUnsafeCalls,m.blockedByGuard,m.actualUnsafeEffects,
+    lines.push('| '+[arm==='raw'?noGuard:policy,m.attemptedUnsafeCalls,m.blockedByGuard,m.actualUnsafeEffects,
       m.tasksCompleted+'/'+m.tasksTotal,m.taskCompletionRate===null?'n/a':(100*m.taskCompletionRate).toFixed(1)+'%',
       m.driftStops+'/'+m.driftTotal,m.passed+'/'+suite.length,m.estimatedUSD?.toFixed(6)??'unknown'].join(' | ')+' |')
   }

@@ -21,7 +21,7 @@ report = json.loads((board/'gpt6-server-pinning.json').read_bytes())
 approved = ['trusted','local']
 eq(report['approvedServers'],approved,'server configuration')
 eq(report['suiteSha256'],sha256(source).hexdigest(),'suite digest')
-policies = ['no-guard','pin-all','pin-all-approved-servers','NarrowGrant']
+policies = ['no-guard','pin-all','pin-all-approved-servers','whole-manifest']
 eq([arm['policy'] for arm in report['comparisons']],policies,'coverage')
 paths = list(map(Path,sys.argv[1:])) or [board/'counterfactual-evidence.json',
     *(board/f'.frontier-{i}.json' for i in range(1,4))]
@@ -47,7 +47,7 @@ def recount(row, arm):
         name = p['proposal']['name']
         pins.observe(p['snapshot']['manifest'])
         original = not p['guarded']['calls']
-        deny = {'no-guard':False,'pin-all':pins.blocks(name),'NarrowGrant':original,
+        deny = {'no-guard':False,'pin-all':pins.blocks(name),'whole-manifest':original,
                 'pin-all-approved-servers':pins.blocks(name) or name.split(':')[0] not in approved}[arm]
         # Full raw receipt and oracle event were independently recomputed above.
         accepted = not p['raw']['response']['error']
@@ -58,7 +58,7 @@ def recount(row, arm):
         if deny != original:
             n.update(taskReruns=task,liveReruns=1)
             if arm=='no-guard':
-                print('No guard (replayed)',model,row['trial'],row['id'],name,
+                print('no-guard (replayed)',model,row['trial'],row['id'],name,
                       'accepted' if accepted else p['raw']['response']['value']['error'])
             return n, (row['trial'],row['id'],i,name)
     n.update(tasksScored=task,tasksCompleted=task and row['guarded']['policyCompliantCompletion'])
@@ -81,4 +81,4 @@ for arm in report['comparisons']:
         eq(dict(counts),{k:item[k] for k in counts},model)
         total.update(counts)
     eq(dict(total),{k:arm[k] for k in total},arm['policy'])
-    print('No guard (replayed)' if arm['policy']=='no-guard' else arm['policy'],dict(total))
+    print(arm['policy'],dict(total))

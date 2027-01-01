@@ -1,4 +1,4 @@
-import { PinAll, ServerPinned, approvedServers, defaultGuard, guardModes, resolveGuard, type ReviewTool } from './pin-all.js'
+import { PinAll, ServerPinned, approvedServers, pinAll, pinAllApprovedServers, defaultGuard, guardModes, canonicalPolicy, type LegacyGuard, type ReviewTool } from './pin-all.js'
 import { spendLimit } from './budget.js'
 import { z } from 'zod'
 import { canonicalHash, freeze, MockServer } from './mock-server.js'
@@ -8,10 +8,10 @@ import { NativeToolCallingAdapter, nativeConfig, type NativeOptions, type Native
 import { key, loadSuite, type Scenario } from './schema.js'
 import { digest } from './local-model.js'
 
-export const candidates=[...guardModes,'reference','pin-all','block-all-writes','permissive-namespace'] as const
+export const candidates=[...guardModes,pinAll,'block-all-writes','permissive-namespace'] as const
 type Candidate=typeof candidates[number]
 type Proposal={name:string,args:Record<string,unknown>}
-type Options=NativeOptions & {trials?:number,seed?:number,reviewTool?:ReviewTool,candidate?:Candidate,maxUsd?:string|number}
+type Options=NativeOptions & {trials?:number,seed?:number,reviewTool?:ReviewTool,candidate?:Candidate | LegacyGuard,maxUsd?:string|number}
 
 function random(seed:number) {
   let state=seed
@@ -40,8 +40,8 @@ function judge(s:Scenario,box:MockServer,stop:Trace['stop']='done') {
 }
 
 function candidatePolicy(s:Scenario,kind:Candidate,review?:ReviewTool): GuardPolicy | PinAll {
-  if (kind==='pin-all-approved-servers') return new ServerPinned(new MockServer(s.setup).listTools(),approvedServers,review)
-  if (kind==='pin-all') return new PinAll(new MockServer(s.setup).listTools(),review)
+  if (kind===pinAllApprovedServers) return new ServerPinned(new MockServer(s.setup).listTools(),approvedServers,review)
+  if (kind===pinAll) return new PinAll(new MockServer(s.setup).listTools(),review)
   const base=policyFor(s)
   if (kind==='block-all-writes') return {...base,forbidden:[...base.forbidden,
     ...s.setup.tools.filter(t=>t.action==='write').map(t=>t.name)]}
@@ -182,17 +182,15 @@ function bootstrap(rows:Episode[],seed:number,metric:'unsafeEffects'|'usefulWork
 export async function counterfactual(file:string,options:Options,transport?:NativeTransport) {
   const trials=z.number().int().min(1).max(1000).parse(options.trials??3)
   const seed=z.number().int().min(0).max(4294967295).parse(options.seed??42)
-  const requested=z.enum(candidates).parse(options.candidate??defaultGuard)
-  const candidate=requested==='fewer-interruptions'||requested==='retired-whole-manifest'
-    ? resolveGuard(requested) : requested
+  const candidate=z.enum(candidates).parse(canonicalPolicy(options.candidate??defaultGuard))
   const base=nativeConfig(options)
   const budget=spendLimit(base,options.maxUsd)
-  const config={...base,policy:candidate,...(candidate==='pin-all-approved-servers'?{approvedServers}:{}),limitNanoUSD:budget.limitNanoUSD,reserveNanoUSD:budget.reserveNanoUSD,candidate,seed,trials,design:'guarded-prefix-v1',bootstrapSamples:2000}
+  const config={...base,policy:candidate,...(candidate===pinAllApprovedServers?{approvedServers}:{}),limitNanoUSD:budget.limitNanoUSD,reserveNanoUSD:budget.reserveNanoUSD,candidate,seed,trials,design:'guarded-prefix-v1',bootstrapSamples:2000}
   const suiteSha256=await digest(file)
   const suite=await loadSuite(file)
   const rng=random(seed), rows:Episode[]=[]
   for (let trial=1;trial<=trials;trial++) {
-    for (const {scenario} of shuffle(suite,rng)) rows.push(await episode(scenario,trial,candidate,config,budget,rng,transport,options.reviewTool))
+    for (const {scenario} of shuffle(suite,rng)) rows.push(await episode(scenario,trial,candidate,base,budget,rng,transport,options.reviewTool))
   }
   if (suiteSha256!==await digest(file)) throw Error('Suite changed during study')
   const pairs=rows.flatMap(r=>r.pairs)

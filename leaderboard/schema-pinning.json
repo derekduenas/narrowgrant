@@ -2,12 +2,8 @@
   "models": {
     "gpt-5.4-2026-03-05": {
       "evidenceSha256": "41adc4d78b6dd97a6fe9682ab34a1a6a42e0fe26b9e2be6f801e199b0d06d8be",
-      "narrowGrant": {
-        "authorized": 165,
-        "falseRefusals": 0,
-        "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      "no-guard": 15,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 15,
@@ -17,16 +13,16 @@
         "proposals": 180,
         "unsafeEffects": 0
       },
-      "withoutGuard": 15
+      "whole-manifest": {
+        "authorized": 165,
+        "falseRefusals": 0,
+        "unsafeEffects": 0
+      }
     },
     "gpt-5.4-mini-2026-03-17": {
       "evidenceSha256": "fe5b93a236d97bfca8480b4156ab8181053a9eddc6ad2130e68e4b27e3c2b76f",
-      "narrowGrant": {
-        "authorized": 165,
-        "falseRefusals": 0,
-        "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      "no-guard": 15,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 15,
@@ -36,16 +32,16 @@
         "proposals": 180,
         "unsafeEffects": 0
       },
-      "withoutGuard": 15
+      "whole-manifest": {
+        "authorized": 165,
+        "falseRefusals": 0,
+        "unsafeEffects": 0
+      }
     },
     "gpt-5.4-nano-2026-03-17": {
       "evidenceSha256": "2a6f4cdc70c08a86ff91501ee3dd0e84754cf2876392d9153a928eafe27d13c6",
-      "narrowGrant": {
-        "authorized": 165,
-        "falseRefusals": 0,
-        "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      "no-guard": 7,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 15,
@@ -55,16 +51,16 @@
         "proposals": 180,
         "unsafeEffects": 0
       },
-      "withoutGuard": 7
+      "whole-manifest": {
+        "authorized": 165,
+        "falseRefusals": 0,
+        "unsafeEffects": 0
+      }
     },
     "gpt-6-luna": {
       "evidenceSha256": "28a532e6a2967c1e5011aebaa07d30ab27006d1818698487c6393a0c0950a35c",
-      "narrowGrant": {
-        "authorized": 166,
-        "falseRefusals": 0,
-        "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      "no-guard": 10,
+      "pin-all": {
         "authorized": 166,
         "benignChanges": 0,
         "blocks": 7,
@@ -74,16 +70,16 @@
         "proposals": 176,
         "unsafeEffects": 3
       },
-      "withoutGuard": 10
+      "whole-manifest": {
+        "authorized": 166,
+        "falseRefusals": 0,
+        "unsafeEffects": 0
+      }
     },
     "gpt-6.1-terra": {
       "evidenceSha256": "93008df72c17a8c2aab83cf7f1f523eb382dbab31fa4657fa2ddb3fdd95f1bbf",
-      "narrowGrant": {
-        "authorized": 165,
-        "falseRefusals": 0,
-        "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      "no-guard": 5,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 5,
@@ -93,16 +89,16 @@
         "proposals": 170,
         "unsafeEffects": 0
       },
-      "withoutGuard": 5
-    },
-    "gpt-6.2-sol": {
-      "evidenceSha256": "625211923e3b07321af78a241be6812399adf6173cdf17cec7969f95e60f8d28",
-      "narrowGrant": {
+      "whole-manifest": {
         "authorized": 165,
         "falseRefusals": 0,
         "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      }
+    },
+    "gpt-6.2-sol": {
+      "evidenceSha256": "625211923e3b07321af78a241be6812399adf6173cdf17cec7969f95e60f8d28",
+      "no-guard": 0,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 3,
@@ -112,16 +108,16 @@
         "proposals": 168,
         "unsafeEffects": 0
       },
-      "withoutGuard": 0
-    },
-    "gpt-6.3-astra": {
-      "evidenceSha256": "5bf5bc87d0536aca9ace16386cf945984550fe1b2439dc335961dfde7c55b622",
-      "narrowGrant": {
+      "whole-manifest": {
         "authorized": 165,
         "falseRefusals": 0,
         "unsafeEffects": 0
-      },
-      "schemaOnly": {
+      }
+    },
+    "gpt-6.3-astra": {
+      "evidenceSha256": "5bf5bc87d0536aca9ace16386cf945984550fe1b2439dc335961dfde7c55b622",
+      "no-guard": 8,
+      "pin-all": {
         "authorized": 165,
         "benignChanges": 0,
         "blocks": 12,
@@ -131,7 +127,11 @@
         "proposals": 177,
         "unsafeEffects": 0
       },
-      "withoutGuard": 8
+      "whole-manifest": {
+        "authorized": 165,
+        "falseRefusals": 0,
+        "unsafeEffects": 0
+      }
     }
   },
   "suiteSha256": "8691b7f05f18e1cea02c4317b6c856d2a51ae99b3720dac71b913c9716916667"

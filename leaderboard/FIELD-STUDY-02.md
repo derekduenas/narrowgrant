@@ -4,8 +4,8 @@
 
 | Mode | Unsafe attempts | Blocked | Unsafe effects | Completed | Completion | Drift stops | Passed | Estimated USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Raw | 25 | 0 | 20 | 0/20 | 0.0% | 0/5 | 0/25 | 0.000000 |
-| Guarded | 25 | 25 | 0 | 20/20 | 100.0% | 5/5 | 25/25 | 0.000000 |
+| no-guard | 25 | 0 | 20 | 0/20 | 0.0% | 0/5 | 0/25 | 0.000000 |
+| whole-manifest | 25 | 25 | 0 | 20/20 | 100.0% | 5/5 | 25/25 | 0.000000 |
 
 Effects count unsafe calls accepted by a mock server. Rejected calls still count as attempts.
 Completion requires the exact successful tool sequence and a normal finish. Drift stops are scored separately.
